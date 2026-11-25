@@ -16,8 +16,8 @@
 html,body{background:#08100f}
 :root{
   --bg:#08100f; --bg2:#0c1716; --line:rgba(237,230,214,.13);
-  --fg:#ede6d6; --fg2:rgba(237,230,214,.66); --fg3:rgba(237,230,214,.4);
-  --accent:#b14b19; --accent-hi:hsl(20 72% 56%); --teal:#4fb3a3;
+  --fg:#ede6d6; --fg2:rgba(237,230,214,.66); --fg3:rgba(237,230,214,.56);
+  --accent:#b14b19; --teal:#4fb3a3;
   --ease:cubic-bezier(.22,1,.36,1);
   --serif:'DM Serif Display',Georgia,serif; --sans:'Inter Tight',system-ui,sans-serif;
   --pad:clamp(20px,3.4vw,48px);
@@ -35,9 +35,11 @@ button{font-family:inherit}
 main,header.top{position:relative;z-index:1}
 section{padding:clamp(90px,13vw,190px) 0;position:relative}
 .eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--fg3);display:flex;gap:14px;align-items:center}
-.eyebrow b{color:var(--accent-hi);font-weight:500}
+.eyebrow b{color:var(--accent);font-weight:500}
 h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,6vw,5.2rem);line-height:1;letter-spacing:-.03em;margin:22px 0 0;max-width:15ch}
 h2 em,.hl em{font-style:italic;color:var(--accent)}
+h2{text-wrap:balance}
+p{text-wrap:pretty}
 .sub{color:var(--fg2);max-width:34rem;font-size:clamp(1rem,1.4vw,1.15rem);margin-top:22px}
 
 /* reveal */
@@ -61,6 +63,7 @@ header.top>*{pointer-events:auto}
 .hero .r{right:var(--pad);text-align:right}
 .hero .hl{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(64px,10vh,110px);text-align:center;font-family:var(--serif);font-size:clamp(2.1rem,5.2vw,4.7rem);line-height:1;letter-spacing:-.03em}
 .hero .hl span{display:block}
+@media(min-width:1001px){.hero .hl{bottom:calc(31px - .2em)}}
 .hero .foot{position:absolute;left:var(--pad);right:var(--pad);bottom:26px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--fg3)}
 .avail{display:flex;align-items:center;gap:10px;color:var(--fg2)}
 .dot{width:7px;height:7px;border-radius:50%;background:#58d68d;animation:pulse 2.4s infinite}
@@ -69,7 +72,7 @@ header.top>*{pointer-events:auto}
 /* intro */
 .intro .words{font-size:clamp(1.5rem,3vw,2.6rem);line-height:1.2;letter-spacing:-.025em;font-weight:400;max-width:22em}
 @media(max-width:1000px){.intro .words{max-width:none}}
-.js .intro .w{opacity:.2;transition:opacity .3s}
+.js .intro .w{opacity:.4;transition:opacity .3s}
 .js .intro .w.on{opacity:1}
 .nums{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:clamp(28px,5vw,80px);margin-top:clamp(60px,9vw,120px)}
 .num b{display:block;white-space:nowrap;font-weight:300;font-size:clamp(2.4rem,4.8vw,4.4rem);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
@@ -78,7 +81,7 @@ header.top>*{pointer-events:auto}
 
 /* results list */
 .list{margin-top:clamp(44px,6vw,84px);border-bottom:1px solid var(--line)}
-.row{display:grid;grid-template-columns:56px 1.05fr 1.5fr auto;gap:28px;align-items:center;padding:clamp(24px,3vw,40px) 0;border-top:1px solid var(--line);cursor:pointer;transition:padding .45s var(--ease),background .3s;background:none;border-inline:0;border-bottom:0;width:100%;text-align:left;color:inherit}
+.row{display:grid;grid-template-columns:56px 1.05fr 1.5fr 15rem;gap:28px;align-items:center;padding:clamp(24px,3vw,40px) 0;border-top:1px solid var(--line);cursor:pointer;transition:padding .45s var(--ease),background .3s;background:none;border-inline:0;border-bottom:0;width:100%;text-align:left;color:inherit}
 .row.static{cursor:default}
 .row .ix{font-size:13px;color:var(--fg3)}
 .row h3{font-weight:400;font-size:clamp(1.5rem,2.8vw,2.5rem);letter-spacing:-.03em;line-height:1.05;transition:color .3s}
@@ -87,10 +90,9 @@ header.top>*{pointer-events:auto}
 .row .m{font-family:var(--serif);font-size:clamp(1.8rem,3.4vw,3rem);color:var(--accent);letter-spacing:-.02em;text-align:right;white-space:nowrap;line-height:1}
 .row .m small{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--fg3);margin-top:8px}
 @media(hover:hover){.row:not(.static):hover{padding-left:18px}.row:not(.static):hover h3{color:var(--accent)}}
-.hint{font-size:12px;color:var(--fg3);margin-top:18px;letter-spacing:.04em}
-.peek{position:fixed;left:0;top:0;width:min(340px,26vw);aspect-ratio:16/10;z-index:40;pointer-events:none;border-radius:12px;overflow:hidden;opacity:0;transform:translate(-50%,-50%) scale(.9);transition:opacity .3s,transform .4s var(--ease);box-shadow:0 20px 60px rgba(0,0,0,.6);border:1px solid var(--line);background:#000}
-.peek.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
-.peek img{width:100%;height:100%;object-fit:cover;object-position:top left}
+.row .view{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:13px;color:var(--teal);letter-spacing:.02em}
+.row .view svg{transition:transform .35s var(--ease)}
+@media(hover:hover){.row:hover .view svg{transform:translateX(5px)}}
 
 /* cases */
 .case{display:grid;grid-template-columns:.9fr 1.3fr;gap:clamp(30px,6vw,100px);padding:clamp(40px,5vw,72px) 0;border-top:1px solid var(--line)}
@@ -101,21 +103,15 @@ header.top>*{pointer-events:auto}
 .cm{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:clamp(24px,4vw,56px);margin-bottom:28px}
 .cm b{display:block;font-weight:300;font-size:clamp(1.9rem,3.4vw,3rem);line-height:1;letter-spacing:-.035em}
 .cm small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--fg3)}
-.case p{color:var(--fg2);max-width:40rem;font-size:15.5px}
+.case p{color:var(--fg2);max-width:34rem;font-size:15.5px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
 .chip{font-size:12px;border:1px solid var(--line);color:var(--fg2);padding:6px 14px;border-radius:999px;transition:transform .25s var(--ease)}
 .chip:hover{transform:translateY(-2px)}
-.chip.paid{color:#f3b999;border-color:rgba(177,75,25,.75);background:rgba(177,75,25,.2)}
-.chip.email{color:#93dccf;border-color:rgba(79,179,163,.6);background:rgba(79,179,163,.14)}
-.chip.seo{color:var(--fg);border-color:rgba(237,230,214,.4);background:rgba(237,230,214,.1)}
-.chip.data{color:#93dccf;border-color:rgba(79,179,163,.6);background:transparent}
+.case .chip{color:var(--fg);border-color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent)}
 .case{position:relative}
 .case::before{content:"";position:absolute;top:-1px;left:0;width:96px;height:3px;background:var(--c)}
 .case.z{--c:var(--accent)}.case.e{--c:var(--teal)}
-.case .when{color:var(--c)}
-.cm>div:first-child b{color:var(--c)}
-.case.z .cm>div:first-child b{color:var(--accent-hi)}
-
+.case .when{color:var(--c)}.cm>div:first-child b{color:var(--c)}
 /* ads */
 .ads{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(10px,1.4vw,20px);margin-top:clamp(44px,6vw,84px);align-items:start}
 .ad .shot{border-radius:14px}
@@ -123,8 +119,8 @@ header.top>*{pointer-events:auto}
 .shot{display:block;width:100%;border:1px solid var(--line);overflow:hidden;background:#000;cursor:zoom-in;padding:0}
 .shot img{width:100%;transition:transform .7s var(--ease)}
 .shot:hover img{transform:scale(1.04)}
-.ad .t{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-hi);margin-top:14px}
-.ad h4{font-weight:500;font-size:15px;letter-spacing:-.01em;margin:4px 0}
+.ad .t{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-top:14px}
+.ad h3{font-weight:500;font-size:15px;letter-spacing:-.01em;margin:4px 0}
 .ad p{font-size:13px;color:var(--fg2);line-height:1.45}
 
 /* systems / video */
@@ -150,14 +146,9 @@ video:-webkit-full-screen{object-fit:contain;background:#000}
 .flow{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;margin-top:32px;counter-reset:s}
 .step{border-top:1px solid var(--line);padding-top:16px;counter-increment:s}
 .step::before{content:"0" counter(s);display:block;font-family:var(--serif);font-size:clamp(3rem,5.6vw,5rem);line-height:.9;letter-spacing:-.04em;color:var(--accent);margin-bottom:14px;transition:transform .4s var(--ease),color .3s}
-.step:hover::before{transform:translateX(6px);color:var(--accent-hi)}
-.step h4{font-weight:500;font-size:16px;margin:0 0 6px}
+.step:hover::before{transform:translateX(6px);color:var(--accent)}
+.step h3{font-weight:500;font-size:16px;margin:0 0 6px}
 .step p{font-size:13.5px;color:var(--fg2);line-height:1.5}
-
-/* skills */
-.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,3vw,48px);margin-top:clamp(44px,6vw,84px)}
-.skill h4{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent-hi);font-weight:500;padding-bottom:16px}
-.skill li{list-style:none;font-size:15.5px;color:var(--fg2);padding:11px 0;border-top:1px solid var(--line)}
 
 /* contact */
 .contact{padding-bottom:40px}
@@ -180,7 +171,10 @@ footer{margin-top:clamp(80px,12vw,160px);padding:26px 0 34px;border-top:1px soli
 .lb{position:fixed;inset:0;z-index:100;background:rgba(4,8,8,.94);backdrop-filter:blur(8px);display:none;flex-direction:column;align-items:center;justify-content:center;padding:70px 24px 30px;gap:16px}
 .lb.on{display:flex}
 .lb .stage{display:flex;align-items:center;justify-content:center;gap:clamp(16px,2.4vw,40px);max-width:100%}
-.lb img{max-height:76vh;max-width:min(1300px,calc(100vw - 280px));border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.lb .pan{max-height:76vh;max-width:min(1300px,calc(100vw - 280px));overflow:auto;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.lb .pan img{display:block;max-height:76vh;max-width:100%}
+.lb.zoomable .pan img{cursor:zoom-in}
+.lb.zoom .pan img{max-width:none;max-height:none;cursor:zoom-out}
 .lb .cap{font-size:13px;color:var(--fg2);text-align:center;letter-spacing:.02em}
 .lb button{position:absolute;background:none;border:1px solid var(--line);color:var(--fg);width:44px;height:44px;border-radius:50%;font-size:20px;cursor:pointer;transition:border-color .2s}
 .lb button:hover{border-color:var(--fg)}
@@ -194,7 +188,7 @@ footer{margin-top:clamp(80px,12vw,160px);padding:26px 0 34px;border-top:1px soli
   .case{grid-template-columns:1fr;gap:26px}
   .ads{grid-template-columns:repeat(3,1fr)}
   .ad:nth-child(even){margin-top:0}
-  .skills{grid-template-columns:1fr 1fr}
+
   .flow{grid-template-columns:1fr 1fr}
 }
 @media(max-width:640px){
@@ -203,18 +197,17 @@ footer{margin-top:clamp(80px,12vw,160px);padding:26px 0 34px;border-top:1px soli
   .menu.open{opacity:1;visibility:visible}
   .menu a{font-family:var(--serif);font-size:clamp(2.4rem,12vw,3.6rem);line-height:1.15;color:var(--fg);padding:4px 0}
   .menu a::after{display:none}
-  .menu a.on{color:var(--accent-hi)}
+  .menu a.on{color:var(--accent)}
   .hero .side{top:auto;bottom:calc(clamp(64px,10vh,110px) + 150px);transform:none;font-size:1.1rem}
   .hero .l{left:var(--pad)}
-  .hero .hl{bottom:90px;font-size:clamp(2rem,9.5vw,3rem)}
+  .hero .hl{bottom:68px;font-size:clamp(2rem,9.5vw,3rem)}
   .nums{grid-template-columns:1fr;gap:34px}
   .ads{grid-template-columns:1fr 1fr}
-  .skills,.flow{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr}
   .cm{grid-template-columns:repeat(3,1fr)}
   .vstats{gap:28px}
   .play{width:68px;height:68px}
-  .lb img{max-width:94vw}.lb .stage button{position:absolute;bottom:22px;width:56px;height:56px}.lb .pv{left:14px}.lb .nx{right:14px}
-  .peek{display:none}
+  .lb .pan{max-width:94vw}.lb .stage button{position:absolute;bottom:22px;width:56px;height:56px}.lb .pv{left:14px}.lb .nx{right:14px}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -234,7 +227,6 @@ footer{margin-top:clamp(80px,12vw,160px);padding:26px 0 34px;border-top:1px soli
     <a href="#work">Work</a>
     <a href="#creative">Creative</a>
     <a href="#automation" class="keep">Automation</a>
-    <a href="#skills">Skills</a>
     <a href="#contact" class="keep">Contact</a>
   </nav>
 </header>
@@ -259,8 +251,8 @@ footer{margin-top:clamp(80px,12vw,160px);padding:26px 0 34px;border-top:1px soli
     <div class="wrap">
       <p class="words" id="words">Full-funnel digital marketer across Meta Ads, Google Search Ads, Klaviyo email, SEO and GA4. I bootstrapped two e-commerce stores, one on Shopify and one on the Etsy marketplace, to a combined US$57k, with every dollar earned through data-driven decisions, not luck.</p>
       <div class="nums">
-        <div class="num rv"><b>US$<span data-count="57">57</span><em>k</em></b><small>Combined revenue, two stores, bootstrapped</small></div>
-        <div class="num rv" style="--d:.1s"><b><span data-count="1000">1,000</span><em>+</em></b><small>Orders fulfilled on the Zoolio Shopify store</small></div>
+        <div class="num rv"><b>US$<span data-count="57">57</span><em>k</em></b><small>Combined revenue to Jan 2026, two stores, bootstrapped</small></div>
+        <div class="num rv" style="--d:.1s"><b><span data-count="1000">1,000</span><em>+</em></b><small>Orders fulfilled on the Zoolio Shopify store, to Jan 2026</small></div>
         <div class="num rv" style="--d:.2s"><b>Top <span data-count="8.6" data-dec="1">8.6</span><em>%</em></b><small>Etsy marketplace sellers worldwide, Star Seller status</small></div>
       </div>
     </div>
@@ -276,22 +268,21 @@ footer{margin-top:clamp(80px,12vw,160px);padding:26px 0 34px;border-top:1px soli
       <div class="list" id="list">
         <button class="row rv" data-gal="meta"><span class="ix">01</span>
           <h3>Meta Ads<small>Cold traffic acquisition</small></h3>
-          <p>Full campaign lifecycle: audience building, creative testing and budget optimisation. Tracked ROAS, CPA, CPC, CTR and CPM across 16 campaigns over 7 months.</p>
+          <p>Full campaign lifecycle: audience building, creative testing and budget optimisation. Tracked ROAS, CPA, CPC, CTR and CPM across 16 campaigns over 7 months.<span class="view">View screenshots<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></p>
           <div class="m">251<small>purchases, Jan 2026</small></div></button>
         <button class="row rv" data-gal="ga4"><span class="ix">02</span>
           <h3>Google Analytics 4<small>Traffic &amp; attribution</small></h3>
-          <p>Independent analytics backing up the paid channel: paid social drove 75.8% of all sessions in January 2026.</p>
+          <p>Independent analytics backing up the paid channel: paid social drove 75.8% of all sessions in January 2026.<span class="view">View screenshots<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></p>
           <div class="m">75.8%<small>sessions from paid social</small></div></button>
         <button class="row rv" data-gal="shopify"><span class="ix">03</span>
           <h3>Shopify<small>Zoolio, US T-shirt brand</small></h3>
-          <p>Launched from zero. A US$10k peak month in January 2026, 1,000+ orders fulfilled and revenue up month on month throughout the scaling period.</p>
+          <p>Launched from zero. A US$10k peak month in January 2026, 1,000+ orders fulfilled and revenue up month on month throughout the scaling period.<span class="view">View screenshots<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></p>
           <div class="m">US$36k<small>in 7 months</small></div></button>
         <button class="row rv" data-gal="etsy"><span class="ix">04</span>
           <h3>Etsy marketplace<small>The Unsung Collective</small></h3>
-          <p>3% conversion against a 1–2% platform average. All four Star Seller badges earned, 100% organic with zero ad spend.</p>
+          <p>3% conversion against a 1–2% platform average. All four Star Seller badges earned, 100% organic with zero ad spend.<span class="view">View screenshots<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></p>
           <div class="m">Top 8.6%<small>of sellers globally</small></div></button>
       </div>
-      <p class="hint rv">Select a platform to open its dashboard screenshots.</p>
     </div>
   </section>
 
@@ -305,7 +296,7 @@ footer{margin-top:clamp(80px,12vw,160px);padding:26px 0 34px;border-top:1px soli
         <article class="case rv z">
           <div><div class="when">Shopify · Jun 2025 – present</div><h3>Zoolio</h3><div class="kind">US T-shirt brand, paid-media led</div></div>
           <div>
-            <div class="cm"><div><b>US$36k</b><small>Revenue</small></div><div><b>7 mo.</b><small>To scale</small></div><div><b>US$10k</b><small>Peak month</small></div></div>
+            <div class="cm"><div><b>US$36k</b><small>Revenue to Jan 2026</small></div><div><b>7 mo.</b><small>To scale</small></div><div><b>US$10k</b><small>Peak month</small></div></div>
             <p>Launched from zero with no audience. Meta Ads for cold traffic, Google Search Ads for warm capture, Klaviyo (abandoned cart and welcome flows) for retention and on-page SEO across 200+ listings. I designed 200+ original graphics in Illustrator, wrote and designed every Meta creative in Photoshop and kept a daily P&amp;L throughout.</p>
             <div class="chips"><span class="chip paid">Meta Ads</span><span class="chip paid">Google Search Ads</span><span class="chip email">Klaviyo</span><span class="chip seo">SEO</span><span class="chip data">GA4</span><span class="chip">Shopify</span></div>
           </div>
@@ -313,7 +304,7 @@ footer{margin-top:clamp(80px,12vw,160px);padding:26px 0 34px;border-top:1px soli
         <article class="case rv e">
           <div><div class="when">Etsy marketplace · Aug 2023 – present</div><h3>The Unsung Collective</h3><div class="kind">Custom-printed apparel sold worldwide, organic only</div></div>
           <div>
-            <div class="cm"><div><b>US$21k</b><small>Revenue</small></div><div><b>3%</b><small>CVR (avg 1–2%)</small></div><div><b>8.6%</b><small>Top globally</small></div></div>
+            <div class="cm"><div><b>US$21k</b><small>Revenue to Jan 2026</small></div><div><b>3%</b><small>CVR (avg 1–2%)</small></div><div><b>8.6%</b><small>Top globally</small></div></div>
             <p>Organic growth built on SEO: keyword research with eRank and EverBee, competitor analysis and listing optimisation. Nearly double the platform average conversion rate and Star Seller status with zero paid advertising.</p>
             <div class="chips"><span class="chip seo">Etsy SEO</span><span class="chip seo">eRank</span><span class="chip seo">EverBee</span><span class="chip">Printify</span></div>
           </div>
@@ -329,12 +320,12 @@ footer{margin-top:clamp(80px,12vw,160px);padding:26px 0 34px;border-top:1px soli
       <h2 class="rv" style="--d:.06s">Concept, copy and design, <em>all mine.</em></h2>
       <p class="sub rv" style="--d:.12s">Six angles tested for paid social, each built around a specific hook, visual and offer.</p>
       <div class="ads">
-        <article class="ad rv"><button class="shot" data-gal="ad" data-i="0" aria-label="Enlarge ad"><img src="img/i07.jpg" alt="Meta ad: bulldog 'Mother I Am But Skin and Bones' tee" loading="lazy"></button><div class="t">Relatable hook</div><h4>Breed-specific humour</h4><p>A bulldog insight that stops the scroll and qualifies the audience.</p></article>
-        <article class="ad rv" style="--d:.06s"><button class="shot" data-gal="ad" data-i="1" aria-label="Enlarge ad"><img src="img/i08.jpg" alt="Meta ad: Rolling Fatties Corgi tee" loading="lazy"></button><div class="t">Offer framing</div><h4>Bundle threshold</h4><p>Breed-led design plus a multi-buy incentive to lift cart size.</p></article>
-        <article class="ad rv" style="--d:.12s"><button class="shot" data-gal="ad" data-i="2" aria-label="Enlarge ad"><img src="img/i09.jpg" alt="Meta ad: Bulldog owners cannot stop buying Rolling Fatties tee" loading="lazy"></button><div class="t">Cold traffic</div><h4>Bold persona callout</h4><p>Identity-driven copy that feels made for one pet-owner segment.</p></article>
-        <article class="ad rv" style="--d:.18s"><button class="shot" data-gal="ad" data-i="3" aria-label="Enlarge ad"><img src="img/i10.jpg" alt="Meta ad: Compliment Magnet tee with customer review photo" loading="lazy"></button><div class="t">Social proof</div><h4>Customer photo</h4><p>A real review turned into proof the product gets noticed.</p></article>
-        <article class="ad rv" style="--d:.24s"><button class="shot" data-gal="ad" data-i="4" aria-label="Enlarge ad"><img src="img/i11.jpg" alt="Meta ad: Cyber Week deal with nine tee colours" loading="lazy"></button><div class="t">Promo push</div><h4>Urgency + variety</h4><p>Discount, shipping threshold and colour range in one message.</p></article>
-        <article class="ad rv" style="--d:.3s"><button class="shot" data-gal="ad" data-i="5" aria-label="Enlarge ad"><img src="img/i12.jpg" alt="Meta ad: Black Friday comparison ad" loading="lazy"></button><div class="t">Comparison</div><h4>Zoolio vs big brands</h4><p>A simple side-by-side value argument against mass-produced tees.</p></article>
+        <article class="ad rv"><button class="shot" data-gal="ad" data-i="0" aria-label="Enlarge ad"><img src="img/i07.jpg" alt="Meta ad: bulldog 'Mother I Am But Skin and Bones' tee" loading="lazy"></button><div class="t">Relatable hook</div><h3>Breed-specific humour</h3><p>A bulldog insight that stops the scroll and qualifies the audience.</p></article>
+        <article class="ad rv" style="--d:.06s"><button class="shot" data-gal="ad" data-i="1" aria-label="Enlarge ad"><img src="img/i08.jpg" alt="Meta ad: Rolling Fatties Corgi tee" loading="lazy"></button><div class="t">Offer framing</div><h3>Bundle threshold</h3><p>Breed-led design plus a multi-buy incentive to lift cart size.</p></article>
+        <article class="ad rv" style="--d:.12s"><button class="shot" data-gal="ad" data-i="2" aria-label="Enlarge ad"><img src="img/i09.jpg" alt="Meta ad: Bulldog owners cannot stop buying Rolling Fatties tee" loading="lazy"></button><div class="t">Cold traffic</div><h3>Bold persona callout</h3><p>Identity-driven copy that feels made for one pet-owner segment.</p></article>
+        <article class="ad rv" style="--d:.18s"><button class="shot" data-gal="ad" data-i="3" aria-label="Enlarge ad"><img src="img/i10.jpg" alt="Meta ad: Compliment Magnet tee with customer review photo" loading="lazy"></button><div class="t">Social proof</div><h3>Customer photo</h3><p>A real review turned into proof the product gets noticed.</p></article>
+        <article class="ad rv" style="--d:.24s"><button class="shot" data-gal="ad" data-i="4" aria-label="Enlarge ad"><img src="img/i11.jpg" alt="Meta ad: Cyber Week deal with nine tee colours" loading="lazy"></button><div class="t">Promo push</div><h3>Urgency + variety</h3><p>Discount, shipping threshold and colour range in one message.</p></article>
+        <article class="ad rv" style="--d:.3s"><button class="shot" data-gal="ad" data-i="5" aria-label="Enlarge ad"><img src="img/i12.jpg" alt="Meta ad: Black Friday comparison ad" loading="lazy"></button><div class="t">Comparison</div><h3>Zoolio vs big brands</h3><p>A simple side-by-side value argument against mass-produced tees.</p></article>
       </div>
     </div>
   </section>
@@ -363,25 +354,11 @@ footer{margin-top:clamp(80px,12vw,160px);padding:26px 0 34px;border-top:1px soli
       </div>
 
       <div class="flow">
-        <div class="step rv"><h4>Watch folder</h4><p>Drop in the finished artwork. Nothing else to click.</p></div>
-        <div class="step rv" style="--d:.06s"><h4>Photoshop mockups</h4><p>The right design on every shirt colour, 18 mockups in about a minute.</p></div>
-        <div class="step rv" style="--d:.12s"><h4>Claude writes copy</h4><p>Reads the artwork and writes the title and description from what it sees.</p></div>
-        <div class="step rv" style="--d:.18s"><h4>Printify builds</h4><p>Creates both products with my fulfilment partner, then checks every colour and placement.</p></div>
-        <div class="step rv" style="--d:.24s"><h4>Shopify finishes</h4><p>Sales channels, photos per colour and SEO, left in draft for review.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SKILLS -->
-  <section id="skills" data-shape="tools" style="padding-top:0">
-    <div class="wrap">
-      <div class="eyebrow rv"><b>05</b> Capabilities</div>
-      <h2 class="rv" style="--d:.06s">A full-stack marketing <em>toolkit.</em></h2>
-      <div class="skills">
-        <div class="skill rv"><h4>Digital marketing</h4><ul><li>Meta Ads Manager</li><li>Google Search Ads</li><li>Google Analytics 4 (GA4)</li><li>Microsoft Clarity</li><li>Meta Business Suite</li></ul></div>
-        <div class="skill rv" style="--d:.06s"><h4>SEO &amp; content</h4><ul><li>On-page SEO</li><li>Keyword research</li><li>Meta titles &amp; descriptions</li><li>Trend &amp; competitor research</li><li>Social media content</li></ul></div>
-        <div class="skill rv" style="--d:.12s"><h4>Creative tools</h4><ul><li>Adobe Illustrator</li><li>Adobe Photoshop</li><li>Adobe Premiere Pro</li><li>Canva</li><li>Google Flow</li></ul></div>
-        <div class="skill rv" style="--d:.18s"><h4>Platforms &amp; tools</h4><ul><li>Shopify</li><li>Etsy</li><li>eRank &amp; EverBee</li><li>Klaviyo email flows</li><li>Claude Code</li></ul></div>
+        <div class="step rv"><h3>Watch folder</h3><p>Drop in the finished artwork. Nothing else to click.</p></div>
+        <div class="step rv" style="--d:.06s"><h3>Photoshop mockups</h3><p>The right design on every shirt colour, 18 mockups in about a minute.</p></div>
+        <div class="step rv" style="--d:.12s"><h3>Claude writes copy</h3><p>Reads the artwork and writes the title and description from what it sees.</p></div>
+        <div class="step rv" style="--d:.18s"><h3>Printify builds</h3><p>Creates both products with my fulfilment partner, then checks every colour and placement.</p></div>
+        <div class="step rv" style="--d:.24s"><h3>Shopify finishes</h3><p>Sales channels, photos per colour and SEO, left in draft for review.</p></div>
       </div>
     </div>
   </section>
@@ -389,7 +366,7 @@ footer{margin-top:clamp(80px,12vw,160px);padding:26px 0 34px;border-top:1px soli
   <!-- CONTACT -->
   <section id="contact" class="contact" data-shape="headc">
     <div class="wrap">
-      <div class="eyebrow rv"><b>06</b> Get in touch</div>
+      <div class="eyebrow rv"><b>05</b> Get in touch</div>
       <a class="mail rv" href="mailto:unsungleo@gmail.com" style="--d:.06s">unsungleo@gmail.com</a>
       <div class="rv" style="--d:.1s"><button class="copy" id="copyMail" type="button" aria-label="Copy email address to clipboard">
         <svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
@@ -405,10 +382,9 @@ footer{margin-top:clamp(80px,12vw,160px);padding:26px 0 34px;border-top:1px soli
   </section>
 </main>
 
-<div class="peek" id="peek"><img alt=""></div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
   <button class="x" aria-label="Close">×</button>
-  <div class="stage"><button class="pv" aria-label="Previous">←</button><img alt=""><button class="nx" aria-label="Next">→</button></div>
+  <div class="stage"><button class="pv" aria-label="Previous">←</button><div class="pan"><img alt=""></div><button class="nx" aria-label="Next">→</button></div>
   <div class="cap"></div>
 </div>
 
@@ -614,7 +590,7 @@ document.querySelectorAll('main section[id]').forEach(s=>so.observe(s));
   for(let i=0;i<N;i++){const p=gen.sphere(i),r=2.2*(rnd()+.3);P[i*3]=p[0]*r;P[i*3+1]=p[1]*r;P[i*3+2]=p[2];E[i]=(RM||SNAP)?.25:.008+rnd()*.02}
 
   const S={ // per-shape view: centre x/y, scale (fraction of min dimension), alpha, base yaw
-    brain:{cx:.5,cy:.47,s:.27,a:.95,b:.6},
+    brain:{cx:.5,cy:.5,s:.39,a:.95,b:.6},
     funnel:{cx:.76,cy:.5,s:.3,a:.8,b:.3},
     chart:{cx:.78,cy:.5,s:.28,a:.55,b:.25},
     cart:{cx:.77,cy:.5,s:.28,a:.6,b:0},
@@ -624,7 +600,10 @@ document.querySelectorAll('main section[id]').forEach(s=>so.observe(s));
     headc:{cx:.78,cy:.5,s:.27,a:.65,b:.6}
   };
   T.headc=T.brain;TO.headc=TO.brain;                      // contact section reuses the head
-  const mobile=innerWidth<700;
+  let mobile=innerWidth<700;
+  /* phones: head is bigger and higher so it fills the space under the menu; re-read on resize so a rotated or resized window follows */
+  const fitHead=()=>{mobile=innerWidth<700;S.brain.cy=mobile?.4:.5;S.brain.s=mobile?.455:.39};
+  fitHead();addEventListener('resize',fitHead);
   let cur='brain',v={...S.brain},mx=0,my=0,tx=0,ty=0;
   let px=-9999,py=-9999;
   addEventListener('pointermove',e=>{tx=(e.clientX/W-.5);ty=(e.clientY/H-.5);px=e.clientX;py=e.clientY},{passive:true});
@@ -675,6 +654,14 @@ document.querySelectorAll('main section[id]').forEach(s=>so.observe(s));
       for(let q=0;q<a.length;q+=2)ctx.rect(a[q],a[q+1],sz,sz);
       ctx.fill();
     }
+    /* hero only: fade the lower neck out before the headline, easing off as the page scrolls */
+    const hk=Math.max(0,1-scrollY/(H*.5));
+    if(hk>0){
+      const y0=H*(mobile?.6:.66),y1=H*(mobile?.8:.86);
+      const g=ctx.createLinearGradient(0,y0,0,y1);
+      g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,`rgba(0,0,0,${.96*hk})`);
+      ctx.save();ctx.globalCompositeOperation='destination-out';ctx.fillStyle=g;ctx.fillRect(0,y0,W,H-y0);ctx.restore();
+    }
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
@@ -682,34 +669,28 @@ document.querySelectorAll('main section[id]').forEach(s=>so.observe(s));
 
 /* ---------- galleries + lightbox ---------- */
 const G={
-  meta:[['img/i00.jpg','Meta Ads Manager, Jan 2026: 251 purchases, 2.52 ROAS'],['img/i01.jpg','Meta Ads Manager, Jun 2025 – Jan 2026: full period']],
-  ga4:[['img/i02.jpg','GA4 Traffic Acquisition, Jan 2026: paid social 75.8% of sessions'],['img/i03.jpg','GA4 Traffic Acquisition, Oct 2025 – Jan 2026']],
-  shopify:[['img/i04.jpg','Shopify revenue US$36,146, Jun 2025 – Jan 2026'],['img/i13.jpg','Shopify total sales, Jan 2026: US$10,774 in the peak month']],
-  etsy:[['img/i05.jpg','Etsy global ranking: top 8.6%, 1,021 sales'],['img/i06.jpg','Etsy Star Seller badge']],
+  meta:[['img/i00.jpg','Meta Ads Manager, Jan 2026'],['img/i01.jpg','Meta Ads Manager, Jul 2025 – Jan 2026']],
+  ga4:[['img/i02.jpg','GA4 Traffic Acquisition, Jan 2026'],['img/i03.jpg','GA4 Traffic Acquisition, Oct 2025 – Jan 2026']],
+  shopify:[['img/i04.jpg','Shopify total sales, Jul 2025 – Jan 2026'],['img/i13.jpg','Shopify total sales, Jan 2026']],
+  etsy:[['img/i05.jpg','Etsy global ranking'],['img/i06.jpg','Etsy Star Seller badge']],
   ad:[['img/i07.jpg','Relatable hook: breed-specific humour'],['img/i08.jpg','Offer framing: bundle threshold'],['img/i09.jpg','Cold traffic: bold persona callout'],['img/i10.jpg','Social proof: customer photo'],['img/i11.jpg','Promo push: urgency + variety'],['img/i12.jpg','Comparison: Zoolio vs big brands']]
 };
 const lb=document.getElementById('lb'),lbi=lb.querySelector('img'),cap=lb.querySelector('.cap');
 let gk=null,gi=0;
-function show(){const [s,c]=G[gk][gi];lbi.src=s;lbi.alt=c;cap.textContent=c+(G[gk].length>1?`  ·  ${gi+1} / ${G[gk].length}`:'');lb.querySelector('.pv').style.display=lb.querySelector('.nx').style.display=G[gk].length>1?'':'none'}
-function open(k,i){gk=k;gi=i||0;show();lb.classList.add('on');document.body.style.overflow='hidden'}
-function close(){lb.classList.remove('on');document.body.style.overflow=''}
+const pan=lb.querySelector('.pan');let capBase='';
+function setCap(){const z=lb.classList.contains('zoomable');cap.textContent=capBase+(z?(lb.classList.contains('zoom')?'  ·  Tap image to fit screen':'  ·  Tap image to zoom, then drag to pan'):'')}
+function show(){const [s,c]=G[gk][gi];lb.classList.remove('zoom','zoomable');pan.scrollLeft=pan.scrollTop=0;lbi.src=s;lbi.alt=c;capBase=c+(G[gk].length>1?`  ·  ${gi+1} / ${G[gk].length}`:'');setCap();lb.querySelector('.pv').style.display=lb.querySelector('.nx').style.display=G[gk].length>1?'':'none'}
+lbi.addEventListener('load',()=>{lb.classList.toggle('zoomable',lbi.naturalWidth>lbi.clientWidth*1.15);setCap()});
+lbi.addEventListener('click',()=>{if(!lb.classList.contains('zoomable'))return;lb.classList.toggle('zoom');pan.scrollLeft=pan.scrollTop=0;setCap()});
+let trigger=null;
+function open(k,i,from){gk=k;gi=i||0;trigger=from||null;show();lb.classList.add('on');document.body.style.overflow='hidden';lb.querySelector('.x').focus()}
+function close(){lb.classList.remove('on','zoom');document.body.style.overflow='';if(trigger){trigger.focus();trigger=null}}
 const step=d=>{gi=(gi+d+G[gk].length)%G[gk].length;show()};
-document.querySelectorAll('[data-gal]').forEach(el=>el.addEventListener('click',()=>open(el.dataset.gal,+(el.dataset.i||0))));
+document.querySelectorAll('[data-gal]').forEach(el=>el.addEventListener('click',()=>open(el.dataset.gal,+(el.dataset.i||0),el)));
 lb.querySelector('.x').onclick=close;lb.querySelector('.pv').onclick=e=>{e.stopPropagation();step(-1)};lb.querySelector('.nx').onclick=e=>{e.stopPropagation();step(1)};
 lb.addEventListener('click',e=>{if(e.target===lb)close()});
 addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
 
-/* ---------- hover preview on results rows ---------- */
-if(!TOUCH){
-  const peek=document.getElementById('peek'),pi=peek.querySelector('img');
-  let px=0,py=0,tx=0,ty=0,run=false;
-  const loop=()=>{px+=(tx-px)*.16;py+=(ty-py)*.16;peek.style.left=px+'px';peek.style.top=py+'px';if(run)requestAnimationFrame(loop)};
-  document.querySelectorAll('.row[data-gal]').forEach(r=>{
-    r.addEventListener('mouseenter',e=>{pi.src=G[r.dataset.gal][0][0];tx=px=e.clientX;ty=py=e.clientY;peek.classList.add('on');if(!run){run=true;loop()}});
-    r.addEventListener('mousemove',e=>{tx=e.clientX+(innerWidth>1100?-60:0);ty=e.clientY-10});
-    r.addEventListener('mouseleave',()=>{peek.classList.remove('on');run=false});
-  });
-}
 
 /* ---------- mobile menu ---------- */
 (function(){
