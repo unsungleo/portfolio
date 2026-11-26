@@ -683,6 +683,9 @@ const G={
   etsy:[['img/i05.jpg','Etsy global ranking'],['img/i06.jpg','Etsy Star Seller badge']],
   ad:[['img/i07.jpg','Relatable hook: breed-specific humour'],['img/i08.jpg','Offer framing: bundle threshold'],['img/i09.jpg','Cold traffic: bold persona callout'],['img/i10.jpg','Social proof: customer photo'],['img/i11.jpg','Promo push: urgency + variety'],['img/i12.jpg','Comparison: Zoolio vs big brands']]
 };
+/* Clarity custom events, each sent once per page load */
+const sent=new Set();
+function track(name){if(sent.has(name)||!window.clarity)return;sent.add(name);window.clarity('event',name)}
 const lb=document.getElementById('lb'),lbi=lb.querySelector('img'),cap=lb.querySelector('.cap');
 let gk=null,gi=0;
 const pan=lb.querySelector('.pan');let capBase='';
@@ -694,7 +697,7 @@ let trigger=null;
 function open(k,i,from){gk=k;gi=i||0;trigger=from||null;show();lb.classList.add('on');document.body.style.overflow='hidden';lb.querySelector('.x').focus()}
 function close(){lb.classList.remove('on','zoom');document.body.style.overflow='';if(trigger){trigger.focus();trigger=null}}
 const step=d=>{gi=(gi+d+G[gk].length)%G[gk].length;show()};
-document.querySelectorAll('[data-gal]').forEach(el=>el.addEventListener('click',()=>open(el.dataset.gal,+(el.dataset.i||0),el)));
+document.querySelectorAll('[data-gal]').forEach(el=>el.addEventListener('click',()=>{const k=el.dataset.gal;track(k==='ad'?'screenshot_ad':'screenshot_'+k);open(k,+(el.dataset.i||0),el)}));
 lb.querySelector('.x').onclick=close;lb.querySelector('.pv').onclick=e=>{e.stopPropagation();step(-1)};lb.querySelector('.nx').onclick=e=>{e.stopPropagation();step(1)};
 lb.addEventListener('click',e=>{if(e.target===lb)close()});
 addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
@@ -726,6 +729,9 @@ addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==
 /* ---------- video ---------- */
 const vf=document.getElementById('vframe'),v=document.getElementById('demo');
 document.getElementById('poster').addEventListener('click',()=>{vf.classList.add('playing');v.play().catch(()=>{})});
+v.addEventListener('play',()=>track('video_play'));
+v.addEventListener('timeupdate',()=>{if(v.duration&&v.currentTime/v.duration>=.5)track('video_half')});
+v.addEventListener('ended',()=>track('video_complete'));
 </script>
 </body>
 </html>
